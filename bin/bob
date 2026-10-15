@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Bob CLI — orchestrator entry (route / refresh / plug / ensure / telemetry)
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+NODE_BIN="${NODE_BIN:-node}"
+exec "$NODE_BIN" "$ROOT/bin/bob-orchestrator.mjs" "$@"

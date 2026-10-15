@@ -1,0 +1,55 @@
+name: bob-cold-start
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  tier15-cleanroom:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install pack offline (skills only)
+        run: |
+          chmod +x bin/* scripts/*
+          node bin/bob-orchestrator.mjs install-pack --skills-only --offline
+
+      - name: Stub Tier 1.5 drivers for CI
+        run: |
+          mkdir -p "$HOME/.local/bin"
+          for b in rtk oxlint graft; do
+            printf '#!/bin/sh\necho stub-%s\n' "$b" > "$HOME/.local/bin/$b"
+            chmod +x "$HOME/.local/bin/$b"
+          done
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          # Minimal MCP so doctor mcp:graft / mcp:context-mode pass
+          mkdir -p "$HOME/.cursor"
+          cat > "$HOME/.cursor/mcp.json" <<'EOF'
+          {
+            "mcpServers": {
+              "graft": { "command": "true" },
+              "context-mode": { "command": "true" }
+            }
+          }
+          EOF
+          mkdir -p "$HOME/.cursor/skills/bob"
+          cp skills/bob/SKILL.md "$HOME/.cursor/skills/bob/SKILL.md"
+
+      - name: Refresh + route writes plan
+        run: |
+          node bin/bob-orchestrator.mjs refresh
+          node bin/bob-orchestrator.mjs route --json "bob audit regression"
+          test -f "$HOME/.bob/current-plan.json"
+          node -e 'const p=require(process.env.HOME+"/.bob/current-plan.json"); if(!p.router||!p.recipe) process.exit(1)'
+
+      - name: Doctor Tier 1.5 (Brain optional / skip)
+        run: node bin/bob-orchestrator.mjs doctor
+
+      - name: Brain-eval smoke (keyword path)
+        run: node bin/bob-orchestrator.mjs brain-eval

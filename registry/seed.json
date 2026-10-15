@@ -1,0 +1,206 @@
+{
+  "version": 1,
+  "combos": [
+    {
+      "id": "B1",
+      "name": "Token Diet",
+      "drivers": ["rtk", "context-mode", "apk-builder"],
+      "invariant": "No command may dump >100 uncompressed lines into context."
+    },
+    {
+      "id": "B2",
+      "name": "AST Graph",
+      "drivers": ["graft", "ast-crux", "d3-physics"],
+      "invariant": "Edits anchored to AST cruxes only."
+    },
+    {
+      "id": "B3",
+      "name": "Invariant Lock",
+      "drivers": ["spec-lock", "git-guard", "superlogic", "requirements-manager"],
+      "invariant": "Scope cannot shrink; failed checklist = fail."
+    },
+    {
+      "id": "B4",
+      "name": "Causal Loop",
+      "drivers": ["cdp-trace", "dual-scroll", "re-anchor"],
+      "invariant": "No scrollHeight mutations inside onScroll."
+    },
+    {
+      "id": "B5",
+      "name": "Gesture Trace",
+      "drivers": ["cua-driver", "artemis", "tap-inertia", "computer-use"],
+      "invariant": "Zero-velocity release must not snap back."
+    },
+    {
+      "id": "B6",
+      "name": "State Reality",
+      "drivers": ["playwright", "recordly", "adb-bridge", "browser-qa"],
+      "invariant": "Reported UI failure = broken, regardless of unit tests."
+    },
+    {
+      "id": "B7",
+      "name": "Blast Radius",
+      "drivers": ["graft", "ocr"],
+      "invariant": "Check dependents within 3 hops before merge."
+    },
+    {
+      "id": "B8",
+      "name": "Worktree ISO",
+      "drivers": ["worktrunk", "orca-cli"],
+      "invariant": "Risky builds never dirty primary branch."
+    },
+    {
+      "id": "B9",
+      "name": "Static Preflight",
+      "drivers": ["oxlint", "tsc-fast", "find-skills"],
+      "invariant": "Fast static pass before compile/commit."
+    },
+    {
+      "id": "B10",
+      "name": "Hardware Tier",
+      "drivers": ["ram-tier", "motion-safe", "quickliquid"],
+      "invariant": "<=3GB RAM must still hit 60 FPS."
+    },
+    {
+      "id": "B11",
+      "name": "Audit Pipeline",
+      "drivers": ["bugbot", "code-review", "acceptance-review", "task-supervisor", "reviewing-code"],
+      "invariant": "Unrelated churn in diffs is rejected."
+    },
+    {
+      "id": "B11t3",
+      "name": "Audit Pipeline Tier3",
+      "drivers": ["ponytail", "firecrawl"],
+      "invariant": "Optional tier-3 aliases — not in default recipes."
+    },
+    {
+      "id": "B12",
+      "name": "Memory Bus",
+      "drivers": ["mnemosyne", "weknora", "mem-decay", "compact-custome", "session-handoff"],
+      "invariant": "Memories must be project-scoped and fresh."
+    },
+    {
+      "id": "B13",
+      "name": "Reflow Shield",
+      "drivers": ["reflow-guard", "re-anchor"],
+      "invariant": "Height shifts must re-anchor scroll offset."
+    },
+    {
+      "id": "B14",
+      "name": "Compositor Guard",
+      "drivers": ["perf-fps", "quickliquid"],
+      "invariant": "60 FPS without software raster bottlenecks."
+    },
+    {
+      "id": "B15",
+      "name": "Surgical Fixer",
+      "drivers": ["graft"],
+      "invariant": "Surgical edits unless user approves rewrite."
+    }
+  ],
+  "recipes": [
+    {
+      "id": "R-tiny",
+      "depth": "tiny",
+      "combos": ["B12", "B1", "B15"],
+      "match": ["typo", "rename", "label", "padding", "one line", "tiny"]
+    },
+    {
+      "id": "R-small",
+      "depth": "small",
+      "combos": ["B12", "B1", "B2", "B15", "B3"],
+      "match": ["small", "single file", "fix", "bug"]
+    },
+    {
+      "id": "R-medium",
+      "depth": "medium",
+      "combos": ["B12", "B1", "B2", "B7", "B3", "B9", "B15", "B11"],
+      "match": ["feature", "multi", "api", "refactor"]
+    },
+    {
+      "id": "R-large",
+      "depth": "large",
+      "combos": ["B12", "B1", "B2", "B7", "B3", "B9", "B11", "B6", "B15", "B8"],
+      "match": ["whole", "premium", "revamp", "migrate", "large"]
+    },
+    {
+      "id": "R-ui-physics",
+      "depth": "debug-ui",
+      "combos": ["B12", "B1", "B2", "B4", "B5", "B13", "B14", "B6", "B15", "B3"],
+      "match": ["scroll", "jump", "vibrate", "gesture", "swipe", "sticky", "springback", "carousel"]
+    },
+    {
+      "id": "R-audit",
+      "depth": "audit",
+      "combos": ["B12", "B1", "B2", "B7", "B3", "B4", "B5", "B6", "B11", "B15"],
+      "match": ["bob", "audit", "broke", "regression", "worsening", "didn't execute", "forensic", "code review", "reviewing", "code quality"]
+    },
+    {
+      "id": "R-token",
+      "depth": "token-pressure",
+      "combos": ["B12", "B1", "B2"],
+      "match": ["token", "context", "compact", "diet", "92k"]
+    }
+  ],
+  "driverAliases": {
+    "rtk": { "cli": ["rtk"], "ensure": "rtk" },
+    "context-mode": { "mcp": ["context-mode", "user-context-mode"], "ensure": "context-mode" },
+    "graft": { "mcp": ["graft", "user-graft"], "cli": ["graft"], "ensure": "graft" },
+    "ast-crux": { "satisfiedBy": ["graft"] },
+    "apk-builder": { "satisfiedBy": ["rtk"], "cli": ["rtk"] },
+    "mem-decay": { "satisfiedBy": ["mnemosyne"] },
+    "cdp-trace": { "mcp": ["cursor-ide-browser"], "skill": ["computer-use", "investigate", "browser-qa", "qa-only"] },
+    "dual-scroll": { "satisfiedBy": ["cdp-trace"] },
+    "re-anchor": { "satisfiedBy": ["cdp-trace"] },
+    "reflow-guard": { "satisfiedBy": ["cdp-trace"] },
+    "tap-inertia": { "satisfiedBy": ["artemis"] },
+    "adb-bridge": { "cli": ["adb"], "satisfiedBy": ["artemis"] },
+    "spec-lock": { "skill": ["requirements-manager"], "rule": ["requirements-checklist"] },
+    "git-guard": { "rule": ["cost-agents-models"] },
+    "superlogic": { "skill": ["task-supervisor", "acceptance-review"] },
+    "ocr": { "satisfiedBy": ["graft"] },
+    "tsc-fast": { "cli": ["tsc"] },
+    "vitest-runner": { "cli": ["vitest"] },
+    "weknora": { "satisfiedBy": ["mnemosyne"] },
+    "d3-physics": { "satisfiedBy": ["graft"] },
+    "ram-tier": { "cli": ["bob-ensure"] },
+    "motion-safe": { "satisfiedBy": ["ram-tier"] },
+    "quickliquid": { "satisfiedBy": ["ram-tier"] },
+    "perf-fps": { "satisfiedBy": ["cdp-trace"] },
+    "worktrunk": { "skill": ["orca-cli"] },
+    "cua-driver": { "skill": ["computer-use"] },
+    "ponytail": { "skill": ["ponytail", "ponytail-review", "ponytail-audit"] },
+    "mnemosyne": { "mcp": ["mnemosyne", "user-mnemosyne"], "ensure": "mnemosyne" },
+    "oxlint": { "cli": ["oxlint"], "ensure": "oxlint" },
+    "artemis": { "mcp": ["artemis", "user-artemis"], "skill": ["artemis"] },
+    "firecrawl": { "mcp": ["firecrawl", "firecrawl-stdio", "user-firecrawl"] },
+    "find-skills": { "skill": ["find-skills"] },
+    "recordly": { "skill": ["recordly"] },
+    "requirements-manager": { "skill": ["requirements-manager"] },
+    "acceptance-review": { "skill": ["acceptance-review"] },
+    "task-supervisor": { "skill": ["task-supervisor"] },
+    "browser-qa": { "skill": ["browser-qa", "qa-only"] },
+    "computer-use": { "skill": ["computer-use"] },
+    "compact-custome": { "skill": ["compact-custome", "compact"] },
+    "ponytail": { "skill": ["ponytail", "ponytail-review", "ponytail-audit"] },
+    "bugbot": { "skill": ["review-bugbot"] },
+    "reviewing-code": { "skill": ["reviewing-code"] },
+    "code-review": { "mcp": ["code-review"], "ensure": "code-review" },
+    "orca-cli": { "skill": ["orca-cli"] },
+    "agent-reach": { "skill": ["agent-reach"] },
+    "playwright": { "cli": ["playwright"] },
+    "session-handoff": { "rule": ["session-handoff"] }
+  },
+  "toolOrder": [
+    "mnemosyne_recall",
+    "graft_ask_or_find_code",
+    "ctx_execute_or_search",
+    "rtk_or_tail",
+    "read_skill_files",
+    "ensure_missing",
+    "find_skills_if_gap",
+    "domain_skills",
+    "empirical_verify",
+    "acceptance_review"
+  ]
+}

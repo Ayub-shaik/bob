@@ -1,0 +1,15 @@
+{"task":"scroll jump vibrate sticky springback","expectRecipe":"R-ui-physics"}
+{"task":"tiny rename label padding typo","expectRecipe":"R-tiny"}
+{"task":"token context compact diet","expectRecipe":"R-token"}
+{"task":"bob audit regression forensic","expectRecipe":"R-audit"}
+{"task":"you broke Y while doing X worsening","expectRecipe":"R-audit"}
+{"task":"whole premium revamp migrate large","expectRecipe":"R-large"}
+{"task":"feature multi api refactor","expectRecipe":"R-medium"}
+{"task":"small single file bug fix","expectRecipe":"R-small"}
+{"task":"gesture swipe carousel jump","expectRecipe":"R-ui-physics"}
+{"task":"didn't execute properly audit bob","expectRecipe":"R-audit"}
+{"task":"92k token context window diet","expectRecipe":"R-token"}
+{"task":"one line typo fix tiny","expectRecipe":"R-tiny"}
+{"task":"sticky header scroll vibrate","expectRecipe":"R-ui-physics"}
+{"task":"cold-start bob doctor audit","expectRecipe":"R-audit"}
+{"task":"migrate large whole app revamp","expectRecipe":"R-large"}

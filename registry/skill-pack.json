@@ -1,0 +1,190 @@
+{
+  "version": 3,
+  "shipTier": "1.5",
+  "consent": "Installing Bob installs its skill pack under ~/.bob/skills and allows Bob to invoke those skills/MCPs when you run bob/route. Cursor should use Bob as the entry point; pack skills are not standalone product entry points.",
+  "cursorPublicSkills": ["bob"],
+  "packRoot": "~/.bob/skills",
+  "tiers": {
+    "1": "MVP: bob core + contract/accept loop + graft + context-mode",
+    "1.5": "Tier 1 + rtk + oxlint (high-leverage CLIs; no device/browser stacks)",
+    "2": "Tier 1.5 + mnemosyne, artemis/computer-use, browser-qa, recordly, playwright",
+    "3": "Catalog aliases and niche review/research tools (ponytail, firecrawl, …)"
+  },
+  "minimumViable": [
+    "bob",
+    "requirements-manager",
+    "acceptance-review",
+    "task-supervisor",
+    "adaptive-workflow",
+    "find-skills",
+    "compact-custome",
+    "investigate",
+    "graft",
+    "context-mode"
+  ],
+  "tier15": [
+    "rtk",
+    "oxlint"
+  ],
+  "tier15Notes": "rtk + oxlint are bob-ensure CLIs. If already on PATH, doctor passes without reinstall. Not stacked twice with user hooks — same binary.",
+  "skills": [
+    {
+      "id": "find-skills",
+      "combo": "B9",
+      "required": true,
+      "sources": [
+        { "type": "vendored", "path": "skill-pack/vendored/find-skills" },
+        { "type": "copy-from-host", "roots": ["~/.cursor/skills", "~/.agents/skills", "~/.claude/skills"] },
+        { "type": "git", "url": "https://github.com/vercel-labs/skills.git", "subdir": "skills/find-skills" }
+      ]
+    },
+    {
+      "id": "requirements-manager",
+      "combo": "B3",
+      "required": true,
+      "sources": [
+        { "type": "vendored", "path": "skill-pack/vendored/requirements-manager" },
+        { "type": "copy-from-host", "roots": ["~/.cursor/skills"] }
+      ]
+    },
+    {
+      "id": "acceptance-review",
+      "combo": "B11",
+      "required": true,
+      "sources": [
+        { "type": "vendored", "path": "skill-pack/vendored/acceptance-review" },
+        { "type": "copy-from-host", "roots": ["~/.cursor/skills"] }
+      ]
+    },
+    {
+      "id": "task-supervisor",
+      "combo": "B11",
+      "required": true,
+      "sources": [
+        { "type": "vendored", "path": "skill-pack/vendored/task-supervisor" },
+        { "type": "copy-from-host", "roots": ["~/.cursor/skills"] }
+      ]
+    },
+    {
+      "id": "adaptive-workflow",
+      "combo": "B1",
+      "required": true,
+      "sources": [
+        { "type": "vendored", "path": "skill-pack/vendored/adaptive-workflow" },
+        { "type": "copy-from-host", "roots": ["~/.cursor/skills"] }
+      ]
+    },
+    {
+      "id": "compact-custome",
+      "combo": "B12",
+      "required": true,
+      "sources": [
+        { "type": "vendored", "path": "skill-pack/vendored/compact-custome" },
+        { "type": "copy-from-host", "roots": ["~/.cursor/skills", "~/.agents/skills"] }
+      ]
+    },
+    {
+      "id": "investigate",
+      "combo": "B4",
+      "required": true,
+      "sources": [
+        { "type": "vendored", "path": "skill-pack/vendored/investigate" },
+        { "type": "copy-from-host", "roots": ["~/.cursor/skills"] }
+      ]
+    },
+    {
+      "id": "compact",
+      "combo": "B12",
+      "required": false,
+      "sources": [{ "type": "copy-from-host", "roots": ["~/.cursor/skills"] }],
+      "stubIfMissing": true
+    },
+    {
+      "id": "artemis",
+      "combo": "B5",
+      "required": false,
+      "sources": [{ "type": "copy-from-host", "roots": ["~/.cursor/skills"] }],
+      "stubIfMissing": true
+    },
+    {
+      "id": "computer-use",
+      "combo": "B5",
+      "required": false,
+      "sources": [{ "type": "copy-from-host", "roots": ["~/.agents/skills"] }],
+      "stubIfMissing": true
+    },
+    {
+      "id": "recordly",
+      "combo": "B6",
+      "required": false,
+      "sources": [{ "type": "copy-from-host", "roots": ["~/.cursor/skills", "~/.claude/skills"] }],
+      "stubIfMissing": true
+    },
+    {
+      "id": "ponytail",
+      "combo": "B11",
+      "required": false,
+      "sources": [{ "type": "copy-from-host", "roots": ["~/.cursor/skills"] }],
+      "stubIfMissing": true
+    },
+    {
+      "id": "ponytail-review",
+      "combo": "B11",
+      "required": false,
+      "sources": [{ "type": "copy-from-host", "roots": ["~/.cursor/skills"] }],
+      "stubIfMissing": true
+    },
+    {
+      "id": "ponytail-audit",
+      "combo": "B11",
+      "required": false,
+      "sources": [{ "type": "copy-from-host", "roots": ["~/.cursor/skills"] }],
+      "stubIfMissing": true
+    },
+    {
+      "id": "orca-cli",
+      "combo": "B8",
+      "required": false,
+      "sources": [{ "type": "copy-from-host", "roots": ["~/.agents/skills"] }],
+      "stubIfMissing": true
+    },
+    {
+      "id": "agent-reach",
+      "combo": "B9",
+      "required": false,
+      "sources": [
+        { "type": "copy-from-host", "roots": ["~/.cursor/skills", "~/.agents/skills", "~/.claude/skills"] }
+      ],
+      "stubIfMissing": true
+    },
+    {
+      "id": "browser-qa",
+      "combo": "B6",
+      "required": false,
+      "sources": [{ "type": "copy-from-host", "roots": ["~/.cursor/skills"] }],
+      "stubIfMissing": true
+    },
+    {
+      "id": "qa-only",
+      "combo": "B6",
+      "required": false,
+      "sources": [{ "type": "copy-from-host", "roots": ["~/.cursor/skills"] }],
+      "stubIfMissing": true
+    },
+    {
+      "id": "reviewing-code",
+      "combo": "B11",
+      "required": true,
+      "sources": [
+        { "type": "vendored", "path": "skill-pack/vendored/reviewing-code" }
+      ]
+    }
+  ],
+  "drivers": [
+    { "id": "rtk", "ensure": "rtk", "required": true, "tier": "1.5" },
+    { "id": "graft", "ensure": "graft", "required": true, "tier": "1" },
+    { "id": "context-mode", "ensure": "context-mode", "required": true, "tier": "1" },
+    { "id": "oxlint", "ensure": "oxlint", "required": true, "tier": "1.5" },
+    { "id": "mnemosyne", "ensure": "mnemosyne", "required": false, "tier": "2" }
+  ]
+}
