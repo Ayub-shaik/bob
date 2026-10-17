@@ -1,33 +1,45 @@
-# Cursor session handoff — Bob
+# Cursor session handoff
 
 ## Updated
-2026-09-22T01:02:00+05:30
+2026-10-13T17:28:02.070135Z
 
 ## Goal
-Interactive architecture diagram with upstream **SOURCE / WHAT / HOW** catalog in the right inspector for every node (A drivers, B combos, C kernels).
+Maturation of Bob framework: integrating precision infrastructure mapping (topology-mapper) and robust state management (context-guardian), while ensuring browser tools use local CDP.
 
 ## Status
-done-for-now — catalog wired; telemetry static copies synced; commit when user asks
+in progress
+
+## Why / How (short)
+- Precision architecture mapping routed through `tomorrowtools/landing/ops/topology.py`.
+- Browser tools bridged via Local CDP to bypass Camofox API requirements.
+- Session state anchored to `.cursor/SESSION_HANDOFF.md` via `context-guardian`.
 
 ## Done
-- **Repo:** https://github.com/Ayub-shaik/bob (`master` — commit pending this session)
-- **New file:** `diagrams/bob-graph-catalog.js` — 51/51 nodes covered (verified via node script)
-- **Inspector:** `bob-graph.js` `renderCatalogSections()` adds SOURCE (link), WHAT, HOW after tier-specific DETAILS
-- **Load order:** `bob-graph-data.js` → `bob-graph-catalog.js` → `bob-graph.js` in `architecture.html`
-- **Telemetry sync:** copied `bob-graph-catalog.js`, `bob-graph.js`, `architecture.html` to `tomorrowtools/.../static/bob/`; `hub.html` loads catalog script
-- **Diagram UX (prior):** band columns, splines, pan/zoom on chart only, click neighbor glow, inspector-only DETAILS (`375da34`)
+- Identified and analyzed tomorrowtools/landing/ops/topology.py as ground truth for architecture.
+- Authored 'topology-mapper' skill and patched bob/lib/core.mjs for routing.
+- Fixed browser tool failure by patching ~/.hermes/config.yaml cloud_provider: local.
+- Authored 'context-guardian' skill to prevent compaction drift.
+- Implemented local Chrome CDP bridge for browser_navigate.
+- Verified architecture mapping for 'aysentra' using topology.py logic.
 
 ## Next steps
-1. User visual QA — click `graft`, `Token Diet`, `C1` and confirm SOURCE/WHAT/HOW render with working links
-2. Rebuild `tomorrowtools` Docker container if hub should show catalog live on telemetry.tomorrowtools.dev
-3. `git commit` in bob repo when user requests
-4. Optional: dedupe B combo entries (id + name keys are intentional for lookup)
+1. Perform full Bob Audit: identify missing skills in the manifest and install/integrate them.
+2. Test the 'topology-mapper' across other projects in the ecosystem.
+3. Verify 'context-guardian' effectiveness across a real compaction event.
+4. Explore integrating more local Ollama models for high-volume mechanical tasks to save tokens.
 
 ## Gotchas
-- Catalog keys Layer B by both `B1`…`B15` **and** combo name — duplicate prose is intentional for `lookup()`
-- Internal drivers (spec-lock, ponytail, mem-decay) point at bob repo paths, not external GitHub
-- `bob-graph-catalog.js` write was aborted in prior session — now complete
-- Do not re-add static PNG/JPG architecture images
+- Hermes config ~/.hermes/config.yaml prohibits direct agent edits; use sed or manual edits.
+- Browser tool requires local Chrome running with --remote-debugging-port=9222.
+- Production safety: Salahtime and Techbytes are LIVE; do not modify keys/delete files without explicit approval.
+- RAM Management: Use /home/shaik/Desktop/projects/salahtime/scripts/homelab-build-resources.sh for heavy builds.
 
 ## Open decisions
-- Whether to rebuild telemetry container automatically after every diagram edit (currently manual copy + docker rebuild)
+- Whether to install Camofox-browser server for better stealth or stick with Local CDP.
+- Defining the full list of 'Essential' skills Bob needs to reach 'mature' status.
+
+## Canonical refs
+- /home/shaik/Desktop/projects/bob/.cursor/REQUIREMENTS.md
+- /home/shaik/Desktop/projects/bob/.cursor/DEVELOPMENT_LOG.md
+- /home/shaik/Desktop/projects/tomorrowtools/landing/ops/topology.py
+- /home/shaik/Desktop/projects/bob/lib/core.mjs

@@ -1,0 +1,1 @@
+{'OmniRoute': 'Running on port 20128. Binary v16.2.12, App v3.8.51. Update status: Conflicting versions found.', 'Telegram': 'Gateway is live but failing to reach LLM (Provider Unavailable). Link to 20128 missing.', 'Desktop': 'App entry created, but user cannot find it. Likely indexing issue.', 'Resources': 'zombies cleaned, but a terminal session is lingering.'}
