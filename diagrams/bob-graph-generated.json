@@ -1,0 +1,1177 @@
+{
+  "generated": "2026-09-22T20:45:29.545Z",
+  "shipTier": "1.5",
+  "notIn15": [
+    "mnemosyne-full",
+    "artemis",
+    "recordly",
+    "ponytail"
+  ],
+  "recipes": [
+    {
+      "id": "R-tiny",
+      "depth": "tiny",
+      "combos": [
+        "B12",
+        "B1",
+        "B15"
+      ],
+      "match": [
+        "typo",
+        "rename",
+        "label",
+        "padding",
+        "one line",
+        "tiny"
+      ]
+    },
+    {
+      "id": "R-small",
+      "depth": "small",
+      "combos": [
+        "B12",
+        "B1",
+        "B2",
+        "B15",
+        "B3"
+      ],
+      "match": [
+        "small",
+        "single file",
+        "fix",
+        "bug"
+      ]
+    },
+    {
+      "id": "R-medium",
+      "depth": "medium",
+      "combos": [
+        "B12",
+        "B1",
+        "B2",
+        "B7",
+        "B3",
+        "B9",
+        "B15",
+        "B11"
+      ],
+      "match": [
+        "feature",
+        "multi",
+        "api",
+        "refactor"
+      ]
+    },
+    {
+      "id": "R-large",
+      "depth": "large",
+      "combos": [
+        "B12",
+        "B1",
+        "B2",
+        "B7",
+        "B3",
+        "B9",
+        "B11",
+        "B6",
+        "B15",
+        "B8"
+      ],
+      "match": [
+        "whole",
+        "premium",
+        "revamp",
+        "migrate",
+        "large"
+      ]
+    },
+    {
+      "id": "R-ui-physics",
+      "depth": "debug-ui",
+      "combos": [
+        "B12",
+        "B1",
+        "B2",
+        "B4",
+        "B5",
+        "B13",
+        "B14",
+        "B6",
+        "B15",
+        "B3"
+      ],
+      "match": [
+        "scroll",
+        "jump",
+        "vibrate",
+        "gesture",
+        "swipe",
+        "sticky",
+        "springback",
+        "carousel"
+      ]
+    },
+    {
+      "id": "R-audit",
+      "depth": "audit",
+      "combos": [
+        "B12",
+        "B1",
+        "B2",
+        "B7",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B11",
+        "B15"
+      ],
+      "match": [
+        "bob",
+        "audit",
+        "broke",
+        "regression",
+        "worsening",
+        "didn't execute",
+        "forensic"
+      ]
+    },
+    {
+      "id": "R-token",
+      "depth": "token-pressure",
+      "combos": [
+        "B12",
+        "B1",
+        "B2"
+      ],
+      "match": [
+        "token",
+        "context",
+        "compact",
+        "diet",
+        "92k"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "core-c",
+      "label": "Core C",
+      "layer": "C",
+      "detail": "Contract & forensic kernel"
+    },
+    {
+      "id": "B1",
+      "label": "Token Diet",
+      "layer": "B",
+      "drivers": [
+        "rtk",
+        "context-mode",
+        "apk-builder"
+      ],
+      "invariant": "No command may dump >100 uncompressed lines into context.",
+      "ready": [
+        {
+          "id": "rtk",
+          "available": true
+        },
+        {
+          "id": "context-mode",
+          "available": true
+        },
+        {
+          "id": "apk-builder",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "B2",
+      "label": "AST Graph",
+      "layer": "B",
+      "drivers": [
+        "graft",
+        "ast-crux",
+        "d3-physics"
+      ],
+      "invariant": "Edits anchored to AST cruxes only.",
+      "ready": [
+        {
+          "id": "graft",
+          "available": true
+        },
+        {
+          "id": "ast-crux",
+          "available": true
+        },
+        {
+          "id": "d3-physics",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "B3",
+      "label": "Invariant Lock",
+      "layer": "B",
+      "drivers": [
+        "spec-lock",
+        "git-guard",
+        "superlogic",
+        "requirements-manager"
+      ],
+      "invariant": "Scope cannot shrink; failed checklist = fail.",
+      "ready": [
+        {
+          "id": "spec-lock",
+          "available": true
+        },
+        {
+          "id": "git-guard",
+          "available": true
+        },
+        {
+          "id": "superlogic",
+          "available": true
+        },
+        {
+          "id": "requirements-manager",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "B4",
+      "label": "Causal Loop",
+      "layer": "B",
+      "drivers": [
+        "cdp-trace",
+        "dual-scroll",
+        "re-anchor"
+      ],
+      "invariant": "No scrollHeight mutations inside onScroll.",
+      "ready": [
+        {
+          "id": "cdp-trace",
+          "available": true
+        },
+        {
+          "id": "dual-scroll",
+          "available": true
+        },
+        {
+          "id": "re-anchor",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "B5",
+      "label": "Gesture Trace",
+      "layer": "B",
+      "drivers": [
+        "cua-driver",
+        "artemis",
+        "tap-inertia",
+        "computer-use"
+      ],
+      "invariant": "Zero-velocity release must not snap back.",
+      "ready": [
+        {
+          "id": "cua-driver",
+          "available": true
+        },
+        {
+          "id": "artemis",
+          "available": true
+        },
+        {
+          "id": "tap-inertia",
+          "available": true
+        },
+        {
+          "id": "computer-use",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "B6",
+      "label": "State Reality",
+      "layer": "B",
+      "drivers": [
+        "playwright",
+        "recordly",
+        "adb-bridge",
+        "browser-qa"
+      ],
+      "invariant": "Reported UI failure = broken, regardless of unit tests.",
+      "ready": [
+        {
+          "id": "playwright",
+          "available": false
+        },
+        {
+          "id": "recordly",
+          "available": true
+        },
+        {
+          "id": "adb-bridge",
+          "available": true
+        },
+        {
+          "id": "browser-qa",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "B7",
+      "label": "Blast Radius",
+      "layer": "B",
+      "drivers": [
+        "graft",
+        "ocr"
+      ],
+      "invariant": "Check dependents within 3 hops before merge.",
+      "ready": [
+        {
+          "id": "graft",
+          "available": true
+        },
+        {
+          "id": "ocr",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "B8",
+      "label": "Worktree ISO",
+      "layer": "B",
+      "drivers": [
+        "worktrunk",
+        "orca-cli"
+      ],
+      "invariant": "Risky builds never dirty primary branch.",
+      "ready": [
+        {
+          "id": "worktrunk",
+          "available": true
+        },
+        {
+          "id": "orca-cli",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "B9",
+      "label": "Static Preflight",
+      "layer": "B",
+      "drivers": [
+        "oxlint",
+        "tsc-fast",
+        "find-skills"
+      ],
+      "invariant": "Fast static pass before compile/commit.",
+      "ready": [
+        {
+          "id": "oxlint",
+          "available": true
+        },
+        {
+          "id": "tsc-fast",
+          "available": false
+        },
+        {
+          "id": "find-skills",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "B10",
+      "label": "Hardware Tier",
+      "layer": "B",
+      "drivers": [
+        "ram-tier",
+        "motion-safe",
+        "quickliquid"
+      ],
+      "invariant": "<=3GB RAM must still hit 60 FPS.",
+      "ready": [
+        {
+          "id": "ram-tier",
+          "available": true
+        },
+        {
+          "id": "motion-safe",
+          "available": true
+        },
+        {
+          "id": "quickliquid",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "B11",
+      "label": "Audit Pipeline",
+      "layer": "B",
+      "drivers": [
+        "bugbot",
+        "code-review",
+        "acceptance-review",
+        "task-supervisor"
+      ],
+      "invariant": "Unrelated churn in diffs is rejected.",
+      "ready": [
+        {
+          "id": "bugbot",
+          "available": true
+        },
+        {
+          "id": "code-review",
+          "available": false
+        },
+        {
+          "id": "acceptance-review",
+          "available": true
+        },
+        {
+          "id": "task-supervisor",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "B11t3",
+      "label": "Audit Pipeline Tier3",
+      "layer": "B",
+      "drivers": [
+        "ponytail",
+        "firecrawl"
+      ],
+      "invariant": "Optional tier-3 aliases — not in default recipes.",
+      "ready": [
+        {
+          "id": "ponytail",
+          "available": true
+        },
+        {
+          "id": "firecrawl",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "B12",
+      "label": "Memory Bus",
+      "layer": "B",
+      "drivers": [
+        "mnemosyne",
+        "weknora",
+        "mem-decay",
+        "compact-custome",
+        "session-handoff"
+      ],
+      "invariant": "Memories must be project-scoped and fresh.",
+      "ready": [
+        {
+          "id": "mnemosyne",
+          "available": true
+        },
+        {
+          "id": "weknora",
+          "available": true
+        },
+        {
+          "id": "mem-decay",
+          "available": true
+        },
+        {
+          "id": "compact-custome",
+          "available": true
+        },
+        {
+          "id": "session-handoff",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "B13",
+      "label": "Reflow Shield",
+      "layer": "B",
+      "drivers": [
+        "reflow-guard",
+        "re-anchor"
+      ],
+      "invariant": "Height shifts must re-anchor scroll offset.",
+      "ready": [
+        {
+          "id": "reflow-guard",
+          "available": true
+        },
+        {
+          "id": "re-anchor",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "B14",
+      "label": "Compositor Guard",
+      "layer": "B",
+      "drivers": [
+        "perf-fps",
+        "quickliquid"
+      ],
+      "invariant": "60 FPS without software raster bottlenecks.",
+      "ready": [
+        {
+          "id": "perf-fps",
+          "available": true
+        },
+        {
+          "id": "quickliquid",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "B15",
+      "label": "Surgical Fixer",
+      "layer": "B",
+      "drivers": [
+        "graft"
+      ],
+      "invariant": "Surgical edits unless user approves rewrite.",
+      "ready": [
+        {
+          "id": "graft",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "A:rtk",
+      "label": "rtk",
+      "layer": "A",
+      "available": true,
+      "ship": true
+    },
+    {
+      "id": "A:context-mode",
+      "label": "context-mode",
+      "layer": "A",
+      "available": true,
+      "ship": true
+    },
+    {
+      "id": "A:apk-builder",
+      "label": "apk-builder",
+      "layer": "A",
+      "available": true,
+      "ship": false
+    },
+    {
+      "id": "A:graft",
+      "label": "graft",
+      "layer": "A",
+      "available": true,
+      "ship": true
+    },
+    {
+      "id": "A:ast-crux",
+      "label": "ast-crux",
+      "layer": "A",
+      "available": true,
+      "ship": false
+    },
+    {
+      "id": "A:d3-physics",
+      "label": "d3-physics",
+      "layer": "A",
+      "available": true,
+      "ship": false
+    },
+    {
+      "id": "A:spec-lock",
+      "label": "spec-lock",
+      "layer": "A",
+      "available": true,
+      "ship": false
+    },
+    {
+      "id": "A:git-guard",
+      "label": "git-guard",
+      "layer": "A",
+      "available": true,
+      "ship": false
+    },
+    {
+      "id": "A:superlogic",
+      "label": "superlogic",
+      "layer": "A",
+      "available": true,
+      "ship": false
+    },
+    {
+      "id": "A:requirements-manager",
+      "label": "requirements-manager",
+      "layer": "A",
+      "available": true,
+      "ship": true
+    },
+    {
+      "id": "A:cdp-trace",
+      "label": "cdp-trace",
+      "layer": "A",
+      "available": true,
+      "ship": false
+    },
+    {
+      "id": "A:dual-scroll",
+      "label": "dual-scroll",
+      "layer": "A",
+      "available": true,
+      "ship": false
+    },
+    {
+      "id": "A:re-anchor",
+      "label": "re-anchor",
+      "layer": "A",
+      "available": true,
+      "ship": false
+    },
+    {
+      "id": "A:cua-driver",
+      "label": "cua-driver",
+      "layer": "A",
+      "available": true,
+      "ship": false
+    },
+    {
+      "id": "A:artemis",
+      "label": "artemis",
+      "layer": "A",
+      "available": true,
+      "ship": false
+    },
+    {
+      "id": "A:tap-inertia",
+      "label": "tap-inertia",
+      "layer": "A",
+      "available": true,
+      "ship": false
+    },
+    {
+      "id": "A:computer-use",
+      "label": "computer-use",
+      "layer": "A",
+      "available": true,
+      "ship": false
+    },
+    {
+      "id": "A:playwright",
+      "label": "playwright",
+      "layer": "A",
+      "available": false,
+      "ship": false
+    },
+    {
+      "id": "A:recordly",
+      "label": "recordly",
+      "layer": "A",
+      "available": true,
+      "ship": false
+    },
+    {
+      "id": "A:adb-bridge",
+      "label": "adb-bridge",
+      "layer": "A",
+      "available": true,
+      "ship": false
+    },
+    {
+      "id": "A:browser-qa",
+      "label": "browser-qa",
+      "layer": "A",
+      "available": true,
+      "ship": false
+    },
+    {
+      "id": "A:ocr",
+      "label": "ocr",
+      "layer": "A",
+      "available": true,
+      "ship": false
+    },
+    {
+      "id": "A:worktrunk",
+      "label": "worktrunk",
+      "layer": "A",
+      "available": true,
+      "ship": false
+    },
+    {
+      "id": "A:orca-cli",
+      "label": "orca-cli",
+      "layer": "A",
+      "available": true,
+      "ship": false
+    },
+    {
+      "id": "A:oxlint",
+      "label": "oxlint",
+      "layer": "A",
+      "available": true,
+      "ship": true
+    },
+    {
+      "id": "A:tsc-fast",
+      "label": "tsc-fast",
+      "layer": "A",
+      "available": false,
+      "ship": false
+    },
+    {
+      "id": "A:find-skills",
+      "label": "find-skills",
+      "layer": "A",
+      "available": true,
+      "ship": true
+    },
+    {
+      "id": "A:ram-tier",
+      "label": "ram-tier",
+      "layer": "A",
+      "available": true,
+      "ship": false
+    },
+    {
+      "id": "A:motion-safe",
+      "label": "motion-safe",
+      "layer": "A",
+      "available": true,
+      "ship": false
+    },
+    {
+      "id": "A:quickliquid",
+      "label": "quickliquid",
+      "layer": "A",
+      "available": true,
+      "ship": false
+    },
+    {
+      "id": "A:bugbot",
+      "label": "bugbot",
+      "layer": "A",
+      "available": true,
+      "ship": false
+    },
+    {
+      "id": "A:code-review",
+      "label": "code-review",
+      "layer": "A",
+      "available": false,
+      "ship": false
+    },
+    {
+      "id": "A:acceptance-review",
+      "label": "acceptance-review",
+      "layer": "A",
+      "available": true,
+      "ship": true
+    },
+    {
+      "id": "A:task-supervisor",
+      "label": "task-supervisor",
+      "layer": "A",
+      "available": true,
+      "ship": true
+    },
+    {
+      "id": "A:ponytail",
+      "label": "ponytail",
+      "layer": "A",
+      "available": true,
+      "ship": false
+    },
+    {
+      "id": "A:firecrawl",
+      "label": "firecrawl",
+      "layer": "A",
+      "available": true,
+      "ship": false
+    },
+    {
+      "id": "A:mnemosyne",
+      "label": "mnemosyne",
+      "layer": "A",
+      "available": true,
+      "ship": false
+    },
+    {
+      "id": "A:weknora",
+      "label": "weknora",
+      "layer": "A",
+      "available": true,
+      "ship": false
+    },
+    {
+      "id": "A:mem-decay",
+      "label": "mem-decay",
+      "layer": "A",
+      "available": true,
+      "ship": false
+    },
+    {
+      "id": "A:compact-custome",
+      "label": "compact-custome",
+      "layer": "A",
+      "available": true,
+      "ship": true
+    },
+    {
+      "id": "A:session-handoff",
+      "label": "session-handoff",
+      "layer": "A",
+      "available": true,
+      "ship": false
+    },
+    {
+      "id": "A:reflow-guard",
+      "label": "reflow-guard",
+      "layer": "A",
+      "available": true,
+      "ship": false
+    },
+    {
+      "id": "A:perf-fps",
+      "label": "perf-fps",
+      "layer": "A",
+      "available": true,
+      "ship": false
+    }
+  ],
+  "edges": [
+    {
+      "from": "B1",
+      "to": "core-c",
+      "kind": "b-to-c"
+    },
+    {
+      "from": "B2",
+      "to": "core-c",
+      "kind": "b-to-c"
+    },
+    {
+      "from": "B3",
+      "to": "core-c",
+      "kind": "b-to-c"
+    },
+    {
+      "from": "B4",
+      "to": "core-c",
+      "kind": "b-to-c"
+    },
+    {
+      "from": "B5",
+      "to": "core-c",
+      "kind": "b-to-c"
+    },
+    {
+      "from": "B6",
+      "to": "core-c",
+      "kind": "b-to-c"
+    },
+    {
+      "from": "B7",
+      "to": "core-c",
+      "kind": "b-to-c"
+    },
+    {
+      "from": "B8",
+      "to": "core-c",
+      "kind": "b-to-c"
+    },
+    {
+      "from": "B9",
+      "to": "core-c",
+      "kind": "b-to-c"
+    },
+    {
+      "from": "B10",
+      "to": "core-c",
+      "kind": "b-to-c"
+    },
+    {
+      "from": "B11",
+      "to": "core-c",
+      "kind": "b-to-c"
+    },
+    {
+      "from": "B11t3",
+      "to": "core-c",
+      "kind": "b-to-c"
+    },
+    {
+      "from": "B12",
+      "to": "core-c",
+      "kind": "b-to-c"
+    },
+    {
+      "from": "B13",
+      "to": "core-c",
+      "kind": "b-to-c"
+    },
+    {
+      "from": "B14",
+      "to": "core-c",
+      "kind": "b-to-c"
+    },
+    {
+      "from": "B15",
+      "to": "core-c",
+      "kind": "b-to-c"
+    },
+    {
+      "from": "A:rtk",
+      "to": "B1",
+      "kind": "a-to-b"
+    },
+    {
+      "from": "A:context-mode",
+      "to": "B1",
+      "kind": "a-to-b"
+    },
+    {
+      "from": "A:apk-builder",
+      "to": "B1",
+      "kind": "a-to-b"
+    },
+    {
+      "from": "A:graft",
+      "to": "B2",
+      "kind": "a-to-b"
+    },
+    {
+      "from": "A:graft",
+      "to": "B7",
+      "kind": "a-to-b"
+    },
+    {
+      "from": "A:graft",
+      "to": "B15",
+      "kind": "a-to-b"
+    },
+    {
+      "from": "A:ast-crux",
+      "to": "B2",
+      "kind": "a-to-b"
+    },
+    {
+      "from": "A:d3-physics",
+      "to": "B2",
+      "kind": "a-to-b"
+    },
+    {
+      "from": "A:spec-lock",
+      "to": "B3",
+      "kind": "a-to-b"
+    },
+    {
+      "from": "A:git-guard",
+      "to": "B3",
+      "kind": "a-to-b"
+    },
+    {
+      "from": "A:superlogic",
+      "to": "B3",
+      "kind": "a-to-b"
+    },
+    {
+      "from": "A:requirements-manager",
+      "to": "B3",
+      "kind": "a-to-b"
+    },
+    {
+      "from": "A:cdp-trace",
+      "to": "B4",
+      "kind": "a-to-b"
+    },
+    {
+      "from": "A:dual-scroll",
+      "to": "B4",
+      "kind": "a-to-b"
+    },
+    {
+      "from": "A:re-anchor",
+      "to": "B4",
+      "kind": "a-to-b"
+    },
+    {
+      "from": "A:re-anchor",
+      "to": "B13",
+      "kind": "a-to-b"
+    },
+    {
+      "from": "A:cua-driver",
+      "to": "B5",
+      "kind": "a-to-b"
+    },
+    {
+      "from": "A:artemis",
+      "to": "B5",
+      "kind": "a-to-b"
+    },
+    {
+      "from": "A:tap-inertia",
+      "to": "B5",
+      "kind": "a-to-b"
+    },
+    {
+      "from": "A:computer-use",
+      "to": "B5",
+      "kind": "a-to-b"
+    },
+    {
+      "from": "A:playwright",
+      "to": "B6",
+      "kind": "a-to-b"
+    },
+    {
+      "from": "A:recordly",
+      "to": "B6",
+      "kind": "a-to-b"
+    },
+    {
+      "from": "A:adb-bridge",
+      "to": "B6",
+      "kind": "a-to-b"
+    },
+    {
+      "from": "A:browser-qa",
+      "to": "B6",
+      "kind": "a-to-b"
+    },
+    {
+      "from": "A:ocr",
+      "to": "B7",
+      "kind": "a-to-b"
+    },
+    {
+      "from": "A:worktrunk",
+      "to": "B8",
+      "kind": "a-to-b"
+    },
+    {
+      "from": "A:orca-cli",
+      "to": "B8",
+      "kind": "a-to-b"
+    },
+    {
+      "from": "A:oxlint",
+      "to": "B9",
+      "kind": "a-to-b"
+    },
+    {
+      "from": "A:tsc-fast",
+      "to": "B9",
+      "kind": "a-to-b"
+    },
+    {
+      "from": "A:find-skills",
+      "to": "B9",
+      "kind": "a-to-b"
+    },
+    {
+      "from": "A:ram-tier",
+      "to": "B10",
+      "kind": "a-to-b"
+    },
+    {
+      "from": "A:motion-safe",
+      "to": "B10",
+      "kind": "a-to-b"
+    },
+    {
+      "from": "A:quickliquid",
+      "to": "B10",
+      "kind": "a-to-b"
+    },
+    {
+      "from": "A:quickliquid",
+      "to": "B14",
+      "kind": "a-to-b"
+    },
+    {
+      "from": "A:bugbot",
+      "to": "B11",
+      "kind": "a-to-b"
+    },
+    {
+      "from": "A:code-review",
+      "to": "B11",
+      "kind": "a-to-b"
+    },
+    {
+      "from": "A:acceptance-review",
+      "to": "B11",
+      "kind": "a-to-b"
+    },
+    {
+      "from": "A:task-supervisor",
+      "to": "B11",
+      "kind": "a-to-b"
+    },
+    {
+      "from": "A:ponytail",
+      "to": "B11t3",
+      "kind": "a-to-b"
+    },
+    {
+      "from": "A:firecrawl",
+      "to": "B11t3",
+      "kind": "a-to-b"
+    },
+    {
+      "from": "A:mnemosyne",
+      "to": "B12",
+      "kind": "a-to-b"
+    },
+    {
+      "from": "A:weknora",
+      "to": "B12",
+      "kind": "a-to-b"
+    },
+    {
+      "from": "A:mem-decay",
+      "to": "B12",
+      "kind": "a-to-b"
+    },
+    {
+      "from": "A:compact-custome",
+      "to": "B12",
+      "kind": "a-to-b"
+    },
+    {
+      "from": "A:session-handoff",
+      "to": "B12",
+      "kind": "a-to-b"
+    },
+    {
+      "from": "A:reflow-guard",
+      "to": "B13",
+      "kind": "a-to-b"
+    },
+    {
+      "from": "A:perf-fps",
+      "to": "B14",
+      "kind": "a-to-b"
+    }
+  ]
+}

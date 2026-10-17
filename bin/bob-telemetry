@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# Bob Universal Telemetry & Analytics CLI
+# Bob Telemetry — measurable turn ledger (no invented savings)
 # ==============================================================================
 set -euo pipefail
 
@@ -12,29 +12,27 @@ touch "$EVENTS_FILE"
 
 show_help() {
     cat << 'EOF'
-Bob Telemetry & Analytics CLI
+Bob Telemetry CLI
 
 Usage:
-  bob-telemetry log --query <text> --used <tokens> --saved <tokens> --category <cat>
+  bob-telemetry log --query <text> [--used N] [--category cat]
+                    [--router brain|keyword] [--recipe <id>]
+                    [--skills a,b,c] [--brain-fallback true|false]
+                    [--rtk|--graft|--ctx] [--saved N]
   bob-telemetry stats [--today | --all]
   bob-telemetry dashboard [--port 4242] [--open]
   bob-telemetry clear
 
-Options:
-  --today       Show telemetry summary for today only (default)
-  --all         Show cumulative lifetime telemetry summary
-  --json        Output raw JSON summary
+Notes:
+  Prefer router / recipe_id / skills_listed / tool bools.
+  --saved is optional and must be measured (not invented). Never log fake figures.
 EOF
 }
 
 cmd_log() {
-    local query=""
-    local used=0
-    local saved=0
-    local category="audit"
-    local tools=""
-    local model=""
-    local timestamp
+    local query="" used=0 saved="" category="audit"
+    local router="" recipe="" skills="" brain_fallback=""
+    local rtk="" graft="" ctx="" model="" timestamp
     timestamp=$(date -Iseconds)
 
     while [[ $# -gt 0 ]]; do
@@ -43,8 +41,15 @@ cmd_log() {
             --used) used="$2"; shift 2 ;;
             --saved) saved="$2"; shift 2 ;;
             --category) category="$2"; shift 2 ;;
-            --tools) tools="$2"; shift 2 ;;
+            --router) router="$2"; shift 2 ;;
+            --recipe) recipe="$2"; shift 2 ;;
+            --skills) skills="$2"; shift 2 ;;
+            --brain-fallback) brain_fallback="$2"; shift 2 ;;
+            --rtk) rtk=1; shift ;;
+            --graft) graft=1; shift ;;
+            --ctx|--context-mode) ctx=1; shift ;;
             --model) model="$2"; shift 2 ;;
+            --tools) skills="$2"; shift 2 ;; # alias
             *) shift ;;
         esac
     done
@@ -54,22 +59,37 @@ cmd_log() {
         exit 1
     fi
 
-    # Append event to jsonl
     node -e '
         const fs = require("fs");
         const event = {
             timestamp: process.argv[1],
             query: process.argv[2],
             used: parseInt(process.argv[3], 10) || 0,
-            saved: parseInt(process.argv[4], 10) || 0,
-            category: process.argv[5] || "audit",
-            tools: process.argv[6] ? process.argv[6].split(",").map(s => s.trim()).filter(Boolean) : [],
-            model: process.argv[7] || ""
+            category: process.argv[4] || "audit",
+            router: process.argv[5] || null,
+            recipe_id: process.argv[6] || null,
+            skills_listed: process.argv[7] ? process.argv[7].split(",").map(s => s.trim()).filter(Boolean) : [],
+            brain_fallback: process.argv[8] === "" ? null : process.argv[8] === "true",
+            tools: {
+              rtk: process.argv[9] === "1",
+              graft: process.argv[10] === "1",
+              context_mode: process.argv[11] === "1"
+            },
+            model: process.argv[12] || ""
         };
-        fs.appendFileSync(process.argv[8], JSON.stringify(event) + "\n");
-    ' "$timestamp" "$query" "$used" "$saved" "$category" "$tools" "$model" "$EVENTS_FILE"
-
-    echo "Logged Bob turn telemetry: used=${used}, saved=${saved}"
+        if (process.argv[13] !== "") {
+          event.saved = parseInt(process.argv[13], 10) || 0;
+          event.saved_note = "caller-supplied; must be measured not invented";
+        }
+        fs.appendFileSync(process.argv[14], JSON.stringify(event) + "\n");
+        console.log(
+          "Logged: router=" + (event.router || "?") +
+          " recipe=" + (event.recipe_id || "?") +
+          " skills=" + event.skills_listed.length +
+          " used=" + event.used
+        );
+    ' "$timestamp" "$query" "$used" "$category" "$router" "$recipe" "$skills" \
+      "$brain_fallback" "${rtk:-0}" "${graft:-0}" "${ctx:-0}" "$model" "${saved}" "$EVENTS_FILE"
 }
 
 cmd_stats() {
@@ -79,94 +99,50 @@ cmd_stats() {
         const fs = require("fs");
         const eventsPath = process.argv[1];
         const filter = process.argv[2];
-
         if (!fs.existsSync(eventsPath)) {
             console.log("No telemetry events recorded yet.");
             process.exit(0);
         }
-
         const lines = fs.readFileSync(eventsPath, "utf-8").trim().split("\n").filter(Boolean);
-        if (lines.length === 0) {
-            console.log("No telemetry events recorded yet.");
-            process.exit(0);
-        }
-
+        if (!lines.length) { console.log("No telemetry events recorded yet."); process.exit(0); }
         const todayStr = new Date().toISOString().slice(0, 10);
-        const events = lines.map(l => {
-            try { return JSON.parse(l); } catch(e) { return null; }
-        }).filter(Boolean).filter(e => {
-            if (filter === "--all") return true;
-            return e.timestamp && e.timestamp.startsWith(todayStr);
-        });
-
-        if (events.length === 0) {
-            console.log(`No telemetry events recorded for ${todayStr}. Use --all to see lifetime stats.`);
+        const events = lines.map(l => { try { return JSON.parse(l); } catch { return null; } })
+          .filter(Boolean)
+          .filter(e => filter === "--all" || (e.timestamp && e.timestamp.startsWith(todayStr)));
+        if (!events.length) {
+            console.log("No events for period. Use --all.");
             process.exit(0);
         }
-
-        let totalUsed = 0;
-        let totalSaved = 0;
-
-        console.log("========================================================================================");
-        console.log("                           BOB AUTONOMIC TELEMETRY LEDGER                               ");
-        console.log("========================================================================================");
-        console.log(`Period: ${filter === "--all" ? "Lifetime" : "Today (" + todayStr + ")"} | Turns Recorded: ${events.length}\n`);
-
-        console.log("Turn   Category     Tokens Used   Tokens Saved   Net Efficiency   Query");
-        console.log("----------------------------------------------------------------------------------------");
-
+        let totalUsed = 0, brain = 0, keyword = 0, fallback = 0;
+        console.log("Bob telemetry (" + (filter === "--all" ? "lifetime" : "today") + ") — " + events.length + " turns\n");
+        console.log("Turn  Router    Recipe          Skills  Used   Query");
         events.forEach((ev, idx) => {
-            totalUsed += ev.used;
-            totalSaved += ev.saved;
-            const eff = (ev.used + ev.saved) > 0 
-                ? ((ev.saved / (ev.used + ev.saved)) * 100).toFixed(1) + "%" 
-                : "0.0%";
-            const q = ev.query.length > 25 ? ev.query.slice(0, 22) + "..." : ev.query;
-            const toolStr = ev.tools && ev.tools.length > 0 ? " [" + ev.tools.join(",") + "]" : "";
+            totalUsed += ev.used || 0;
+            if (ev.router === "brain") brain++;
+            if (ev.router === "keyword") keyword++;
+            if (ev.brain_fallback) fallback++;
+            const skills = (ev.skills_listed || ev.tools || []).length;
+            const sk = Array.isArray(ev.skills_listed) ? ev.skills_listed.length : (Array.isArray(ev.tools) ? ev.tools.length : 0);
+            const q = (ev.query || "").slice(0, 28);
             console.log(
-                `#${String(idx + 1).padEnd(5)} ` +
-                `${(ev.category || "audit").padEnd(12)} ` +
-                `${String(ev.used).padEnd(13)} ` +
-                `${String(ev.saved).padEnd(14)} ` +
-                `${eff.padEnd(16)} ` +
-                `${q}${toolStr}`
+              "#" + String(idx + 1).padEnd(4) +
+              String(ev.router || "-").padEnd(10) +
+              String(ev.recipe_id || "-").padEnd(16) +
+              String(sk).padEnd(8) +
+              String(ev.used || 0).padEnd(7) +
+              q
             );
         });
-
-        const totalEff = (totalUsed + totalSaved) > 0 
-            ? ((totalSaved / (totalUsed + totalSaved)) * 100).toFixed(1) + "%" 
-            : "0.0%";
-        const dollarSavings = ((totalSaved / 1000000) * 15).toFixed(2); // estimated ~$15/1M frontier tokens
-
-        console.log("----------------------------------------------------------------------------------------");
-        console.log(`TOTALS:             ${String(totalUsed).padEnd(13)} ${String(totalSaved).padEnd(14)} ${totalEff.padEnd(16)}`);
-        console.log(`Estimated Dollar Value Saved: ~$${dollarSavings} USD`);
-        console.log("========================================================================================\n");
+        console.log("\nTotals: used=" + totalUsed + " brain=" + brain + " keyword=" + keyword + " brain_fallback=" + fallback);
+        console.log("(No invented token-savings %. Only measured --saved when supplied.)");
     ' "$EVENTS_FILE" "$filter"
 }
 
 case "${1:-stats}" in
-    log)
-        shift
-        cmd_log "$@"
-        ;;
-    stats)
-        shift
-        cmd_stats "${1:---today}"
-        ;;
-    dashboard)
-        shift
-        exec node "$(dirname "$0")/bob-dashboard" "$@"
-        ;;
-    clear)
-        > "$EVENTS_FILE"
-        echo "Telemetry history cleared."
-        ;;
-    help|--help|-h)
-        show_help
-        ;;
-    *)
-        show_help
-        exit 1
-        ;;
+    log) shift; cmd_log "$@" ;;
+    stats) shift; cmd_stats "${1:---today}" ;;
+    dashboard) shift; exec node "$(dirname "$0")/bob-dashboard" "$@" ;;
+    clear) > "$EVENTS_FILE"; echo "Telemetry history cleared." ;;
+    help|--help|-h) show_help ;;
+    *) show_help; exit 1 ;;
 esac

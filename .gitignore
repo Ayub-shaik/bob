@@ -9,3 +9,8 @@ node_modules/
 *.age
 .local-secrets/
 .bob/
+registry/manifest.generated.json
+
+
+# generated graph cache
+graft/

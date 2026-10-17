@@ -24,26 +24,40 @@ function getEvents() {
     }
 }
 
+function brainBadge() {
+    const statusPath = path.join(os.homedir(), '.bob', 'needle', 'status.json');
+    try {
+        if (fs.existsSync(statusPath)) {
+            const st = JSON.parse(fs.readFileSync(statusPath, 'utf8'));
+            if (st.available) return { fullBob: true, detail: st.detail || 'Brain available' };
+        }
+    } catch (_) {}
+    return { fullBob: false, detail: 'keyword router (Brain optional)' };
+}
+
 function renderHtml(events) {
     let totalUsed = 0;
-    let totalSaved = 0;
+    let brainN = 0, keywordN = 0, fallbackN = 0;
     events.forEach(ev => {
         totalUsed += (ev.used || 0);
-        totalSaved += (ev.saved || 0);
+        if (ev.router === 'brain') brainN++;
+        if (ev.router === 'keyword') keywordN++;
+        if (ev.brain_fallback) fallbackN++;
     });
-
-    const total = totalUsed + totalSaved;
-    const efficiency = total > 0 ? ((totalSaved / total) * 100).toFixed(1) : '0.0';
-    const dollarSaved = ((totalSaved / 1000000) * 15).toFixed(2);
+    const badge = brainBadge();
 
     const rows = events.slice().reverse().map((ev, i) => {
-        const turnTotal = (ev.used || 0) + (ev.saved || 0);
-        const eff = turnTotal > 0 ? (((ev.saved || 0) / turnTotal) * 100).toFixed(1) : '0.0';
         const date = ev.timestamp ? new Date(ev.timestamp).toLocaleTimeString() : 'N/A';
+        const skills = Array.isArray(ev.skills_listed) ? ev.skills_listed : (Array.isArray(ev.tools) ? ev.tools : []);
+        const skillChips = skills.length
+          ? `<div class="mt-1 flex gap-1 flex-wrap">${skills.map(t => `<span class="text-[10px] px-1.5 py-0.2 bg-slate-800 text-slate-300 rounded border border-slate-700">${escapeHtml(String(t))}</span>`).join('')}</div>`
+          : '';
         return `
             <tr class="border-b border-slate-800/80 hover:bg-slate-800/30 transition-colors">
                 <td class="py-3 px-4 font-mono text-xs text-slate-400">#${events.length - i}</td>
                 <td class="py-3 px-4 text-xs text-slate-400">${date}</td>
+                <td class="py-3 px-4 font-mono text-xs">${escapeHtml(ev.router || '-')}</td>
+                <td class="py-3 px-4 font-mono text-xs">${escapeHtml(ev.recipe_id || '-')}</td>
                 <td class="py-3 px-4">
                     <span class="inline-block px-2 py-0.5 rounded text-[11px] font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
                         ${ev.category || 'audit'}
@@ -51,18 +65,9 @@ function renderHtml(events) {
                 </td>
                 <td class="py-3 px-4 font-medium text-slate-200 text-sm">
                     <div>${escapeHtml(ev.query)}</div>
-                    ${ev.tools && ev.tools.length > 0 ? `<div class="mt-1 flex gap-1 flex-wrap">${ev.tools.map(t => `<span class="text-[10px] px-1.5 py-0.2 bg-slate-800 text-slate-300 rounded border border-slate-700">${escapeHtml(t)}</span>`).join('')}</div>` : ''}
+                    ${skillChips}
                 </td>
                 <td class="py-3 px-4 font-mono text-sm text-slate-400">${(ev.used || 0).toLocaleString()}</td>
-                <td class="py-3 px-4 font-mono text-sm text-emerald-400 font-semibold">+${(ev.saved || 0).toLocaleString()}</td>
-                <td class="py-3 px-4">
-                    <div class="flex items-center gap-2">
-                        <div class="w-16 h-1.5 bg-slate-800 rounded-full overflow-hidden">
-                            <div class="h-full bg-gradient-to-r from-emerald-500 to-cyan-400 rounded-full" style="width: ${eff}%"></div>
-                        </div>
-                        <span class="font-mono text-xs text-cyan-300 font-medium">${eff}%</span>
-                    </div>
-                </td>
             </tr>
         `;
     }).join('');
@@ -102,7 +107,7 @@ function renderHtml(events) {
                         LIVE
                     </span>
                 </h1>
-                <p class="text-xs text-slate-400">Continuous Token Savings, Invariants & Causal Audit Ledger</p>
+                <p class="text-xs text-slate-400">Router · recipe · skills ledger (measurable fields only)</p>
             </div>
         </div>
         <div class="flex items-center gap-4 text-xs font-mono text-slate-400">
@@ -118,52 +123,31 @@ function renderHtml(events) {
     <main class="flex-1 max-w-7xl w-full mx-auto p-6 space-y-6">
         <!-- Top Metric Cards -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <!-- Card 1 -->
             <div class="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-5 relative overflow-hidden">
-                <div class="text-xs font-medium text-slate-400 uppercase tracking-wider mb-1">Tokens Saved</div>
+                <div class="text-xs font-medium text-slate-400 uppercase tracking-wider mb-1">Router mix</div>
                 <div class="text-3xl font-extrabold text-emerald-400 font-mono tracking-tight">
-                    ${totalSaved.toLocaleString()}
+                    ${brainN}/${keywordN}
                 </div>
-                <div class="text-xs text-slate-400 mt-2 flex items-center gap-1.5">
-                    <span class="text-emerald-400 font-medium font-mono">${efficiency}%</span> net token reduction
-                </div>
-                <div class="absolute -right-4 -bottom-4 w-24 h-24 bg-emerald-500/5 rounded-full blur-xl pointer-events-none"></div>
+                <div class="text-xs text-slate-400 mt-2">brain / keyword · fallback ${fallbackN}</div>
             </div>
-
-            <!-- Card 2 -->
             <div class="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-5 relative overflow-hidden">
-                <div class="text-xs font-medium text-slate-400 uppercase tracking-wider mb-1">Tokens Consumed</div>
+                <div class="text-xs font-medium text-slate-400 uppercase tracking-wider mb-1">Tokens used</div>
                 <div class="text-3xl font-extrabold text-cyan-400 font-mono tracking-tight">
                     ${totalUsed.toLocaleString()}
                 </div>
-                <div class="text-xs text-slate-400 mt-2">
-                    Across <span class="text-slate-200 font-mono">${events.length}</span> recorded turns
-                </div>
-                <div class="absolute -right-4 -bottom-4 w-24 h-24 bg-cyan-500/5 rounded-full blur-xl pointer-events-none"></div>
+                <div class="text-xs text-slate-400 mt-2">${events.length} recorded turns</div>
             </div>
-
-            <!-- Card 3 -->
             <div class="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-5 relative overflow-hidden">
-                <div class="text-xs font-medium text-slate-400 uppercase tracking-wider mb-1">Estimated Cost Saved</div>
-                <div class="text-3xl font-extrabold text-amber-400 font-mono tracking-tight">
-                    ~$${dollarSaved}
+                <div class="text-xs font-medium text-slate-400 uppercase tracking-wider mb-1">Full Bob</div>
+                <div class="text-3xl font-extrabold ${badge.fullBob ? 'text-emerald-400' : 'text-amber-400'} font-mono tracking-tight">
+                    ${badge.fullBob ? 'YES' : 'NO'}
                 </div>
-                <div class="text-xs text-slate-400 mt-2">
-                    Based on frontier model token rates
-                </div>
-                <div class="absolute -right-4 -bottom-4 w-24 h-24 bg-amber-500/5 rounded-full blur-xl pointer-events-none"></div>
+                <div class="text-xs text-slate-400 mt-2">${escapeHtml(badge.detail)}</div>
             </div>
-
-            <!-- Card 4 -->
             <div class="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-5 relative overflow-hidden">
-                <div class="text-xs font-medium text-slate-400 uppercase tracking-wider mb-1">Anti-Regression Status</div>
-                <div class="text-3xl font-extrabold text-indigo-400 font-mono tracking-tight">
-                    100%
-                </div>
-                <div class="text-xs text-slate-400 mt-2">
-                    0 broken invariants in locked modules
-                </div>
-                <div class="absolute -right-4 -bottom-4 w-24 h-24 bg-indigo-500/5 rounded-full blur-xl pointer-events-none"></div>
+                <div class="text-xs font-medium text-slate-400 uppercase tracking-wider mb-1">Ship tier</div>
+                <div class="text-3xl font-extrabold text-indigo-400 font-mono tracking-tight">1.5</div>
+                <div class="text-xs text-slate-400 mt-2">Brain optional · keyword OK</div>
             </div>
         </div>
 
@@ -184,11 +168,11 @@ function renderHtml(events) {
                         <tr class="border-b border-slate-800 bg-slate-950/40 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
                             <th class="py-3 px-4">Turn</th>
                             <th class="py-3 px-4">Time</th>
+                            <th class="py-3 px-4">Router</th>
+                            <th class="py-3 px-4">Recipe</th>
                             <th class="py-3 px-4">Category</th>
-                            <th class="py-3 px-4">Query / Task</th>
+                            <th class="py-3 px-4">Query / Skills</th>
                             <th class="py-3 px-4">Used</th>
-                            <th class="py-3 px-4">Saved</th>
-                            <th class="py-3 px-4">Efficiency</th>
                         </tr>
                     </thead>
                     <tbody>

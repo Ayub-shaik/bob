@@ -1,19 +1,23 @@
 {
   "name": "bob",
   "version": "1.0.0",
-  "description": "Forensic audit supervisor, anti-regression engine, and token optimization pipeline for AI coding agents",
-  "main": "index.js",
+  "description": "Combo orchestrator + forensic supervisor for AI coding agents (route skills/MCP by task depth)",
+  "type": "module",
+  "main": "bin/bob-orchestrator.mjs",
   "bin": {
-    "bob": "./bin/bob-telemetry",
+    "bob": "./bin/bob",
     "bob-audit": "./bin/bob-audit",
     "bob-telemetry": "./bin/bob-telemetry",
-    "bob-dashboard": "./bin/bob-dashboard"
+    "bob-dashboard": "./bin/bob-dashboard",
+    "bob-ensure": "./bin/bob-ensure"
   },
   "scripts": {
+    "refresh": "node ./bin/bob-orchestrator.mjs refresh",
+    "route": "node ./bin/bob-orchestrator.mjs route",
     "audit": "./bin/bob-audit",
     "telemetry": "./bin/bob-telemetry stats",
     "dashboard": "./bin/bob-dashboard",
-    "test": "echo \"Error: no test specified\" && exit 0"
+    "test": "node ./bin/bob-orchestrator.mjs refresh && node ./bin/bob-orchestrator.mjs route --json 'bob audit swipe springback'"
   },
   "keywords": [
     "cursor",

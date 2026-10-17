@@ -6,7 +6,7 @@ Bob is an open-source **lightweight agent skill + CLI toolkit** that supervises 
 > **Honestly speaking, I have the idea and orchestrated bob's creation through cursor, checked each iteration on my own other app development work, created because i was fedup with few AI agent's work even when selecting good models and given detailed prompts, tried many skills and combinations but it still does shallow work or breaks 10 things when fixing one. And also token usage was immensly increasing even with rtk, caveman, memory skills/mcp's are involved. So bob as in bob the builder, have many skills integrated and thse skills are clubbed as combos, see that in the skill architecture.
 You are open to use this, and suggest any improvements.**
 
-**Design:** Bob ships a small **core** (skill + rules + local telemetry). Heavy optional drivers (`graft`, `rtk`, `context-mode`, …) are **called when needed** via `bob-ensure <tool>` or `npx -y` — never bulk-installed at setup.
+**Design:** Bob is a **combo orchestrator**: it scans installed skills/MCPs into `~/.bob/manifest.json`, picks a recipe by task depth (`bob route`), and instructs the host agent to run only those tools — memory/Graft/context-mode first — then forensic Core C when auditing. Heavy CLIs remain on-demand via `bob-ensure`.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/Node-%3E%3D18-brightgreen.svg)](https://nodejs.org)
@@ -23,7 +23,7 @@ You are open to use this, and suggest any improvements.**
 | Context window bloat | AST crux reads + output virtualization (`rtk`, `context-mode`) |
 | "Done" but UI still jumps | Causal loop tracing; mock unit tests disqualified as proof |
 | Chat amnesia | Forensic intent harvest from requirements + git reality |
-| No visibility into savings | Local telemetry ledger (`~/.bob/telemetry/events.jsonl`) |
+| No visibility into turns | Local telemetry (`router`, `recipe_id`, skills, tool bools) |
 
 ---
 
@@ -58,23 +58,42 @@ chmod +x scripts/install.sh scripts/check-mcp.sh bin/*
 ./scripts/install.sh
 ```
 
-This installs **core only**:
+This installs **orchestrator + skill pack**:
 
-- `~/.cursor/skills/bob/SKILL.md` + rules (`bob.mdc`, `token-diet.mdc`, `empirical-verification-invariants.mdc`)
-- `~/.claude/skills/bob/SKILL.md`
-- `~/.local/bin/bob`, `bob-telemetry`, `bob-dashboard`, `bob-ensure`
-
-Does **not** bulk-install npm/cargo tools or edit your MCP config. When a task needs a driver:
-
-```bash
-bob-ensure rtk          # or: context-mode | oxlint | graft | mnemosyne
-```
-
-**Diagnostic (optional drivers present?):**
+- `~/.cursor/skills/bob` — **only** public Cursor entry
+- `~/.bob/skills/*` — Bob-managed pack (stamped invoke-only)
+- `~/.bob/CONSENT` — install = agree Bob may route/invoke pack skills & drivers
+- Rules + `bob` / `bob-telemetry` / `bob-ensure` CLIs
+- Live registry `~/.bob/manifest.json`
 
 ```bash
-./scripts/check-mcp.sh
+bob install          # (re)install pack + optional drivers via bob-ensure
+bob route --json "…" # Bob picks skills; Cursor follows the recipe
 ```
+
+### Cold-start promise (Tier 1.5)
+
+After `./scripts/install.sh` on a clean machine with Node ≥ 18:
+
+1. `bob doctor` is **green** for ship tier **1.5**: vendored pack under `~/.bob/skills`, graft + context-mode MCP wired, **rtk** + **oxlint** on PATH (or ensureable), and `bob route` emits a valid plan.
+2. Every `bob route` writes `~/.bob/current-plan.json` (`router`: `brain` or `keyword`).
+3. **Brain (Needle)** under `~/.bob/needle/` is preferred when the OS/arch is supported; otherwise keyword routing — Bob never bricks.
+4. **Not in 1.5 (doctor warn / optional):** full Mnemosyne stack, Artemis, Recordly, ponytail / Tier-3 catalog aliases.
+
+```bash
+git clone https://github.com/Ayub-shaik/bob.git && cd bob
+./scripts/install.sh
+# reload Cursor MCP, then:
+bob doctor                 # Tier 1.5 must pass
+bob doctor --full          # also requires Brain for Full Bob badge
+bob route --json "fix a bug"
+# host: Read ~/.bob/current-plan.json and execute listed skills only
+```
+
+**Tier 1 (MVP pack, vendored):** requirements-manager, acceptance-review, task-supervisor, adaptive-workflow, find-skills, compact-custome, investigate — plus bob skill/rules/CLI, graft, context-mode.  
+**Tier 1.5 add-ons:** `bob-ensure rtk`, `bob-ensure oxlint` (doctor hard-requires).  
+**Brain:** `bob install-brain` / shipped with install try — optional.  
+**Tier 2+:** Mnemosyne, device/browser proof stacks — optional; doctor warns only.
 
 ---
 
@@ -146,11 +165,14 @@ Bob records turn metrics on **your machine**:
 bob-telemetry log \
   --query "Fix scroll snap on home map" \
   --used 4200 \
-  --saved 38000 \
   --category "causal-fix" \
-  --tools "graft,oxlint,cdp-trace" \
-  --model "your-model"
+  --router keyword \
+  --recipe R-ui-physics \
+  --skills bob,investigate \
+  --graft --rtk
 ```
+
+Do not invent `--saved` figures. Only pass measured savings when you have them.
 
 **Agents should log automatically** at the end of each Bob audit (see Step 4 in `skills/bob/SKILL.md`).
 

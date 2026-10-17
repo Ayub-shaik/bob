@@ -1,5 +1,5 @@
 ---
-description: Activates the Bob forensic audit and correction protocol whenever user mentions bob or reports failed/shallow/regressed executions
+description: Activates Bob orchestrator + forensic protocol on bob awaken or failed/shallow/regressed work
 alwaysApply: true
 ---
 
@@ -8,11 +8,11 @@ alwaysApply: true
 Whenever the user says **`bob`**, **`/bob`**, or indicates that a prior instruction was **not executed properly, half-done, or worsened other code**:
 
 1. **Activate the `bob` skill immediately** (`~/.cursor/skills/bob/SKILL.md`).
-2. **Halt normal code generation**. Do not jump into writing speculative code or producing polite excuses.
-3. **Enforce Empirical Verification**: Apply the rules in `~/.cursor/rules/empirical-verification-invariants.mdc`.
-4. **Execute the 4-step forensic procedure**:
-   - **Step 1**: Reconstruct the physical and behavioral requirements from raw user speech.
-   - **Step 1.5**: Follow `graft-code-map.mdc`, `mnemosyne-memory.mdc`, and `token-diet.mdc`. Bob extras: oxlint pre-flight, empirical UI drivers, degradation-tier audit.
-   - **Step 2**: Perform Causal Feedback-Loop Tracing (Container conflicts, layout shifts feeding into scroll triggers, compositor overhead under high-frequency updates, touch physics under zero-velocity releases).
-   - **Step 3**: Produce the Forensic Gap Analysis (Surface Mimicry vs. Real Behavior vs. Active Failure Modes).
-   - **Step 4**: Emit and execute concrete, numbered surgical correction orders (`FIX-001`, `FIX-002`) that break the oscillation loops and fix the physical interaction. Record turn telemetry via `bob-telemetry log`.
+2. **Halt normal code generation**. Do not freestyle or dump the skill catalog.
+3. **Plan-file first:** run `bob route --json "<user task>"` (refresh if needed), then **Read `~/.bob/current-plan.json`**. Run `invoke.required`, then the listed MCP and CLI tools, before forensic skills. Graft, Mnemosyne, rtk, context-mode, and caveman are required when the plan lists them. Do not wait for the user to name those tools. `router` may be brain or keyword.
+4. **Enforce Empirical Verification** (`empirical-verification-invariants.mdc`).
+5. **Forensic Steps 2–4** when recipe is audit/debug-ui or user reports broken behavior:
+   - Reconstruct requirements from speech + REQUIREMENTS/handoff
+   - Causal feedback-loop tracing
+   - Gap analysis (Surface Mimicry vs Real vs Active Failure)
+   - Numbered `FIX-001…` + honest `bob-telemetry log` (router, recipe_id, skills — no fake savings)
