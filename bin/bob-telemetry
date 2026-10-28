@@ -30,7 +30,7 @@ EOF
 }
 
 cmd_log() {
-    local query="" used=0 saved="" category="audit"
+    local query="" used="" saved="" category="audit"   # used stays empty unless measured: no silent 0
     local router="" recipe="" skills="" brain_fallback=""
     local rtk="" graft="" ctx="" model="" timestamp
     timestamp=$(date -Iseconds)
@@ -64,7 +64,8 @@ cmd_log() {
         const event = {
             timestamp: process.argv[1],
             query: process.argv[2],
-            used: parseInt(process.argv[3], 10) || 0,
+            used: process.argv[3] === "" ? null : (parseInt(process.argv[3], 10) || 0),
+            used_measured: process.argv[3] !== "",
             category: process.argv[4] || "audit",
             router: process.argv[5] || null,
             recipe_id: process.argv[6] || null,
@@ -86,7 +87,7 @@ cmd_log() {
           "Logged: router=" + (event.router || "?") +
           " recipe=" + (event.recipe_id || "?") +
           " skills=" + event.skills_listed.length +
-          " used=" + event.used
+          " used=" + (event.used_measured ? event.used : "unmeasured")
         );
     ' "$timestamp" "$query" "$used" "$category" "$router" "$recipe" "$skills" \
       "$brain_fallback" "${rtk:-0}" "${graft:-0}" "${ctx:-0}" "$model" "${saved}" "$EVENTS_FILE"
@@ -129,7 +130,7 @@ cmd_stats() {
               String(ev.router || "-").padEnd(10) +
               String(ev.recipe_id || "-").padEnd(16) +
               String(sk).padEnd(8) +
-              String(ev.used || 0).padEnd(7) +
+              (ev.used == null ? "-" : String(ev.used)).padEnd(7) +
               q
             );
         });
