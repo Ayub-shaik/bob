@@ -57,3 +57,11 @@ Everything in the brief is labelled "retrieved by Bob, verify before relying". E
 - Whether a local embedding model exists in Ollama.
 - Hook latency budget on this machine under load.
 - The contents of `runUnityPrep` (not read).
+
+## Status log
+- 2026-11-12 P0 done: 52-case gold eval (`registry/sidekick-eval.jsonl`, written by hand from owner-style prompts, so tuned on a small set; real-telemetry cases come from shadow mode). Keyword router: top1 0.16, top2 0.16, top3 0.20, negatives clean 1.00. BM25 (`lib/sidekick`): top1 0.82, top2 0.91, top3 0.93, negatives clean 1.00, noise 0.42.
+- P1 done: `bin/bob-sidekick.mjs eval|rank|brief`. Brief ~2 s (Mnemosyne CLI 1.5 s dominates; graft `--no-refresh` is fast). Mnemosyne has a `--json` CLI; graft `ask --json --no-refresh`.
+- Embeddings tested (Ollama `nomic-embed-text`): dense-only top2 0.89 (BM25 0.91), ~1 s per query under load, 36 s cold load, does not separate "no skill" prompts. Not adopted. Code removed.
+- Finding: Mnemosyne recall shows `dense_score: 0.0` on every hit, so its vector index is not contributing (keyword/FTS only). Unconfirmed cause; `mnemosyne diagnose` not yet run.
+- P2 started: shadow hook `bin/bob-sidekick-hook.sh` registered in `~/.claude/settings.json` (backup `~/.claude/backups/settings.json-20261112-pre-sidekick-shadow.bak`). Logs to `~/.bob/sidekick/shadow.jsonl`; injects nothing; `BOB_BRIEF=0` disables. Rollback: restore the backup.
+- Next: collect about 50 shadow turns, compare brief vs what the model did (skills read, lookups made), then P3 (inject, replace reminder hooks).
