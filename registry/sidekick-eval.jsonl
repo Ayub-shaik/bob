@@ -1,0 +1,53 @@
+# Gold cases for bob sidekick retrieval. expectSkills = any one of these must appear; empty = no skill should be suggested.
+{"task":"run a technical SEO audit of the site","expectSkills":["seo-technical","seo-audit","seo"]}
+{"task":"generate a sitemap and check robots.txt","expectSkills":["seo-sitemap","seo-technical"]}
+{"task":"add JSON-LD structured data schema to the product pages","expectSkills":["seo-schema"]}
+{"task":"images are missing alt text, optimize images for search","expectSkills":["seo-images"]}
+{"task":"is the page crawlable by google and does it have canonical tags","expectSkills":["seo-technical","seo-page"]}
+{"task":"get the website cited in AI answers like ChatGPT and Perplexity","expectSkills":["seo-geo"]}
+{"task":"make a 30 second promo video with captions","expectSkills":["hyperframes"]}
+{"task":"add an animation to the video composition","expectSkills":["hyperframes-animation","hyperframes"]}
+{"task":"video renders with no audio narration","expectSkills":["hyperframes-audio","media-use"]}
+{"task":"extract the design tokens and colors from this website","expectSkills":["extract-design"]}
+{"task":"draw an svg icon set and empty state illustrations","expectSkills":["draw-svg"]}
+{"task":"record a screen demo of the app","expectSkills":["recordly"]}
+{"task":"grill me on this plan, stress test my thinking","expectSkills":["grill-me","grilling"]}
+{"task":"run a semgrep scan on the backend","expectSkills":["semgrep"]}
+{"task":"triage the sarif results file","expectSkills":["sarif-parsing"]}
+{"task":"differential review of this PR for security regressions","expectSkills":["differential-review"]}
+{"task":"find other places with the same bug pattern as this vulnerability","expectSkills":["variant-analysis"]}
+{"task":"check our dependencies for supply chain risk","expectSkills":["supply-chain-risk-auditor"]}
+{"task":"this API is easy to misuse, review the footguns in the design","expectSkills":["sharp-edges"]}
+{"task":"build deep context of the payment flow before auditing it","expectSkills":["audit-context-building"]}
+{"task":"check the ticket endpoint for IDOR and authorization holes","expectSkills":["secure-by-design"]}
+{"task":"is this endpoint safe against sql injection and does it rate limit","expectSkills":["secure-by-design"]}
+{"task":"the admin dashboard looks cheap, critique it like a skeptical buyer","expectSkills":["pm-buyer-critic"]}
+{"task":"make the dashboard feel premium and less like a template","expectSkills":["impeccable","pm-buyer-critic"]}
+{"task":"polish the typography and spacing of the landing page","expectSkills":["impeccable"]}
+{"task":"review the UI against web interface guidelines and accessibility","expectSkills":["web-design-guidelines"]}
+{"task":"the login test fails intermittently, find the root cause","expectSkills":["systematic-debugging","investigate"]}
+{"task":"trace why the build breaks only on CI","expectSkills":["systematic-debugging","investigate"]}
+{"task":"write tests first for the coupon redeem logic","expectSkills":["test-driven-development"]}
+{"task":"write an implementation plan for the notice board feature","expectSkills":["writing-plans"]}
+{"task":"brainstorm options before we build the attendance calendar","expectSkills":["brainstorming"]}
+{"task":"verify everything works before claiming it is done","expectSkills":["verification-before-completion"]}
+{"task":"work in an isolated git worktree","expectSkills":["using-git-worktrees"]}
+{"task":"wrap up this branch and decide how to merge","expectSkills":["finishing-a-development-branch"]}
+{"task":"run these independent tasks in parallel with agents","expectSkills":["dispatching-parallel-agents","subagent-driven-development"]}
+{"task":"ask for a code review of my changes","expectSkills":["requesting-code-review"]}
+{"task":"process the code review feedback we received","expectSkills":["receiving-code-review"]}
+{"task":"execute the written plan step by step with subagents","expectSkills":["executing-plans","subagent-driven-development"]}
+{"task":"research what people say about this tool on reddit and youtube","expectSkills":["agent-reach"]}
+{"task":"context is almost full, prepare to compact","expectSkills":["compact-prep"]}
+{"task":"do a full security audit of the codebase","expectSkills":["security-audit","secure-by-design"]}
+{"task":"is there a skill for converting pdfs","expectSkills":["find-skills"]}
+{"task":"create a new skill for our deploy steps","expectSkills":["skill-creator","writing-skills"]}
+{"task":"bob audit, you broke Y while doing X","expectSkills":["bob"]}
+{"task":"what's up","expectSkills":[]}
+{"task":"ok","expectSkills":[]}
+{"task":"yes go ahead","expectSkills":[]}
+{"task":"thanks, looks good","expectSkills":[]}
+{"task":"what is the status of the agents","expectSkills":[]}
+{"task":"how many students are in batch 2","expectSkills":[]}
+{"task":"commit this","expectSkills":[]}
+{"task":"show me the diff","expectSkills":[]}
