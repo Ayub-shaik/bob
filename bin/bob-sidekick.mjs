@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { runEval } from "../lib/sidekick/eval.mjs";
+import { buildBrief } from "../lib/sidekick/brief.mjs";
 import { rankSkills } from "../lib/sidekick/retrieve.mjs";
 
 const [cmd, ...rest] = process.argv.slice(2);
@@ -11,6 +12,12 @@ if (cmd === "eval") {
 } else if (cmd === "rank") {
   const q = rest.filter((a) => !a.startsWith("--")).join(" ");
   console.log(JSON.stringify(rankSkills(q, { cwd: flag("cwd", process.cwd()), top: 5, minScore: Number(flag("min", 0)) }).map((r) => ({ s: r.skill, k: r.kind, score: +r.score.toFixed(2) })), null, 1));
+} else if (cmd === "brief") {
+  const q = rest.filter((a, i) => !a.startsWith("--") && !rest[i - 1]?.startsWith("--")).join(" ");
+  const tm = {};
+  const out = await buildBrief(q, { cwd: flag("cwd", process.cwd()), timings: tm });
+  console.log(out);
+  if (rest.includes("--time")) console.error(`[brief ${tm.ms}ms ${out.length} chars]`);
 } else {
-  console.log("usage: bob-sidekick eval [--engine keyword|bm25] [--min N] [--verbose] | rank <query> [--cwd dir] [--min N]");
+  console.log("usage: bob-sidekick brief <prompt> [--cwd dir] [--time] | bob-sidekick eval [--engine keyword|bm25] [--min N] [--verbose] | rank <query> [--cwd dir] [--min N]");
 }
