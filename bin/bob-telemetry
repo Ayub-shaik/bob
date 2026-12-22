@@ -100,6 +100,12 @@ cmd_stats() {
         const fs = require("fs");
         const eventsPath = process.argv[1];
         const filter = process.argv[2];
+        const routesPath = eventsPath.replace(/events\.jsonl$/, "routes.jsonl");
+        if (fs.existsSync(routesPath)) {
+            const today = new Date().toISOString().slice(0, 10);
+            const rs = fs.readFileSync(routesPath, "utf-8").split("\n").filter(Boolean);
+            console.log("Routes measured by bob: " + rs.length + " (" + rs.filter(l => l.includes("\"timestamp\":\"" + today)).length + " today). Turns below are caller-logged.\n");
+        }
         if (!fs.existsSync(eventsPath)) {
             console.log("No telemetry events recorded yet.");
             process.exit(0);

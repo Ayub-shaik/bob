@@ -1,0 +1,39 @@
+# Held-out routing battery (synthetic prompts). recipe = acceptable ids; skills = any-of that must be suggested; [] = no task skill at all; omit skills = not scored.
+{"task":"hi","recipe":["R-tiny","R-small"],"skills":[]}
+{"task":"ok thanks","recipe":["R-tiny","R-small"],"skills":[]}
+{"task":"yes go ahead","recipe":["R-tiny","R-small"],"skills":[]}
+{"task":"what did the morning job do","recipe":["R-tiny","R-small"],"skills":[]}
+{"task":"<task-notification>\n<task-id>abc</task-id>\n<status>completed</status>\n<summary>background build finished, no bug, whole large log attached</summary>\n</task-notification>","recipe":["R-tiny","R-small"],"skills":[]}
+{"task":"<agent-message from=\"x\">audit done: scroll regression broke nothing, deploy skipped</agent-message>","recipe":["R-tiny","R-small"],"skills":[]}
+{"task":"fix the typo in the settings label","recipe":["R-tiny"]}
+{"task":"rename the save button","recipe":["R-tiny"]}
+{"task":"the heading has a wrong capital letter, one line change","recipe":["R-tiny"]}
+{"task":"reduce the padding on the card","recipe":["R-tiny"]}
+{"task":"fix the login bug","recipe":["R-small"]}
+{"task":"the cron job fails every night, debug it","recipe":["R-small"]}
+{"task":"add a prefix to the exported file names","recipe":["R-small","R-tiny"]}
+{"task":"make a rapid patch for the date formatting error","recipe":["R-small"]}
+{"task":"do not worry about tokens, just fix the bug in the parser","recipe":["R-small"]}
+{"task":"add a new feature: export reports through an api endpoint","recipe":["R-medium"]}
+{"task":"refactor the payment module into multiple files","recipe":["R-medium"]}
+{"task":"migrate the whole app to the new database","recipe":["R-large"]}
+{"task":"revamp the entire dashboard so it looks premium","recipe":["R-large"]}
+{"task":"the list jumps when I scroll and the header is not sticky","recipe":["R-ui-physics"]}
+{"task":"swipe gesture on the carousel springs back","recipe":["R-ui-physics"]}
+{"task":"you broke the search while adding filters","recipe":["R-audit"]}
+{"task":"audit the last commit for regressions","recipe":["R-audit"]}
+{"task":"bob, the change I asked for yesterday didn't execute properly","recipe":["R-audit"]}
+{"task":"context is nearly full, compact now","recipe":["R-token"],"skills":["compact-prep","compact-custome","compact"]}
+{"task":"run a semgrep scan on the backend","skills":["semgrep"]}
+{"task":"generate a sitemap and check robots.txt","skills":["seo-sitemap","seo-technical"]}
+{"task":"make a short promo video with captions","skills":["hyperframes"]}
+{"task":"grill me on this design plan","skills":["grilling","grill-me"]}
+{"task":"search reddit for what people say about this library","skills":["agent-reach","last30days"]}
+{"task":"write an audit-grade project handbook with runbooks","skills":["enterprise-docs"]}
+{"task":"get a transcript of this instagram reel","skills":["reel-transcript"]}
+{"task":"review the web page against web interface design guidelines","skills":["web-design-guidelines"]}
+{"task":"review the endpoint for security vulnerabilities","skills":["security-audit","secure-by-design"]}
+{"task":"do not worry about weekly limits and tokens, train the worker model","skills":[]}
+{"task":"why is the sky blue","skills":[]}
+{"task":"restart is not needed, just tell me the branch name","skills":[]}
+{"task":"move old files from the root disk to the usb drive","skills":[]}

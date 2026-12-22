@@ -24,6 +24,7 @@ import {
   runBrainEval,
 } from "../lib/brain.mjs";
 import { shellQuote } from "../lib/util.mjs";
+import { logRoute } from "../lib/route-log.mjs";
 
 function usage() {
   console.log(`Bob orchestrator
@@ -75,12 +76,14 @@ function doRoute(argv, { forceKeyword = false } = {}) {
     else parts.push(argv[i]);
   }
   const task = parts.join(" ").replace(/^["']|["']$/g, "");
+  const t0 = Date.now();
   const raw = routeWithBrain(task, { depth, refresh, forceKeyword: keyword });
   const plan = finalizePlan(raw, {
     router: raw.router || "keyword",
     confidence: raw.confidence,
     brainFallback: !!raw.brainFallback,
   });
+  logRoute(plan, Date.now() - t0);
   if (json) console.log(JSON.stringify(plan, null, 2));
   else {
     printRouteHuman(plan);
