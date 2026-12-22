@@ -1,7 +1,7 @@
 ---
 name: bob
 description: >
-  Orchestrating combo runtime for Cursor/Claude: routes via ~/.bob/current-plan.json,
+  Orchestrating combo runtime for Claude Code/Cursor: routes via ~/.bob/current-plan.json,
   optional Needle Brain with keyword fallback, forensic audit when regressing.
   Invoke on bob, /bob, or "broke Y while doing X".
 ---
@@ -47,8 +47,8 @@ node /path/to/bob/bin/bob-orchestrator.mjs route --json "<task>"
 
 These fire from `invoke.required`. Do not skip them because the user did not say the tool name.
 
-1. Memory first, always: `mnemosyne_recall` → `.cursor/SESSION_HANDOFF.md` → `.cursor/REQUIREMENTS.md`
-2. Never full-read `.cursor/DEVELOPMENT_LOG.md`
+1. Memory first, always: `mnemosyne_recall` → the project handoff (Claude Code: `~/.claude/workspace/handoff/<project>.md`; Cursor: `.cursor/SESSION_HANDOFF.md`, `.cursor/REQUIREMENTS.md`)
+2. Never full-read a `DEVELOPMENT_LOG.md`; `tail -n 30` it
 3. Code, UI, repo, or bug work: Graft crux before a wide Read. Max **80 lines** per Read
 4. Long shell, build, or log output: `rtk` or context-mode. Long replies and dumps: read caveman and compress. Short answers stay in normal prose
 5. Gaps: follow `find_skills` / `gaps` in the plan, then `bob refresh`
@@ -67,11 +67,16 @@ Forensic Core when recipe depth is `audit` / `debug-ui`, or user reports broken 
 4. `FIX-001…` orders; log measurable telemetry:
 
 ```bash
-bob-telemetry log --query "<task>" --used <approx> --category audit \
+# add --used only with a measured token count; `bob route` already records the route itself
+bob-telemetry log --query "<task>" --category audit \
   --router <brain|keyword> --recipe <id> --skills <comma-ids>
 ```
 
 Do **not** invent fake `saved` token figures.
+
+## Internet and media tasks
+
+For anything that needs the web, social platforms or video (search, a pasted URL, transcripts), read the `agent-reach` skill and follow its routing table instead of improvising. For an Instagram reel or post URL use `reel-transcript` when installed.
 
 ## Plug-and-play
 

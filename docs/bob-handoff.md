@@ -10,6 +10,7 @@ Bob is a combo orchestrator that sits beside the agent: pick a recipe by task de
 - Task/agent notifications no longer pick a recipe, pull skills, or enter the shadow log.
 - Task skills: named skills, intent rules and one confident BM25 match replace description word counting (max 4).
 - `bob route` records its own measured entry (no prompt text) in `~/.bob/telemetry/routes.jsonl`; `bob telemetry stats` shows the count.
+- `bob doctor` and the manifest also read Claude Code MCP config (18/18 pass, was 15/18); the skill doc uses Claude Code paths, asks only for measured token counts, and matches the installed copy.
 - The plan file redacts token and password shapes; the shadow log is gzip-rotated past 5 MB.
 
 ## Battery and scores (keyword router, no Needle)
@@ -27,11 +28,9 @@ Caveats: the battery is small and written by the same author as the fix; the 52-
 
 ## Gaps left
 1. One battery miss: a vaulted project skill is only found when cwd is inside that project. One noise case: a prompt about training a worker model still lists an SEO skill.
-2. `skills/bob/SKILL.md` still points at Cursor paths, and the installed Claude copy has an extra "Internet and media" section the repo copy lacks.
-3. `bob doctor` only reads Cursor config, so it fails MCP checks on a Claude Code machine.
-4. Caller-logged telemetry (`events.jsonl`) still relies on the model; many turns are unmeasured and have no skills.
-5. Sidekick P3 (inject the brief) and P4 (capture) are not started; P3 needs the owner's OK because it changes hooks.
-6. The Needle brain is not installed.
+2. Caller-logged telemetry (`events.jsonl`) still relies on the model; many turns are unmeasured and have no skills.
+3. Sidekick P3 (inject the brief) and P4 (capture) are not started; P3 needs the owner's OK because it changes hooks.
+4. The Needle brain is not installed.
 
 ## Hook proposal (not applied; needs owner approval)
 In the per-prompt routing reminder script: print nothing for harness notifications (about a quarter of logged prompts were not from the user), and print the long "mandatory" line once per session, not every turn, since global rules already say it. Later, P3 replaces that reminder with `bob brief`.
